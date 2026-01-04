@@ -1,0 +1,47 @@
+project:
+  name: anthropic-ml-exercise
+  output_dir: outputs
+  seed: 42
+
+data:
+  dataset_name: imdb
+  text_field: text
+  label_field: label
+  max_length: 256
+  train_size: 0.8
+  val_size: 0.1
+  test_size: 0.1
+
+model:
+  pretrained_name: distilbert-base-uncased
+  num_labels: 2
+  dropout: 0.2
+  freeze_encoder: false
+
+
+# train:
+#   epochs: 3
+#   batch_size: 16
+#   lr: 2.0e-5
+#   weight_decay: 0.01
+#   warmup_ratio: 0.1
+#   max_grad_norm: 1.0
+#   patience: 2
+#   label_smoothing: 0.0
+
+train:
+  epochs: 1
+  batch_size: 8
+  lr: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  patience: 2
+  label_smoothing: 0.0
+
+logging:
+  use_tensorboard: true
+  log_every_steps: 50
+
+eval:
+  attention_top_k: 10
